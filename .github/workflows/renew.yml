@@ -1,0 +1,37 @@
+
+name: IPTV Link Monitor
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run IPTV monitor
+        run: |
+          mkdir -p output
+          node src/main.js
+
+      - name: Save playlist updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add channels/channels.json output/channels.m3u
+          git diff --cached --quiet || git commit -m "Update IPTV playlist"
+          git push
+          
