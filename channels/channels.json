@@ -1,32 +1,22 @@
-{
-  "channels": [
-    {
-      "id": "starz1",
-      "name": "Starz Play Sports 1",
-      "embed": "https://daddylivetv.top/embed/stream-609.php",
-      "stream": "",
-      "status": "NO_STREAM_URL"
-    },
-    {
-      "id": "starz2",
-      "name": "Starz Play Sports 2",
-      "embed": "https://daddylivetv.top/embed/stream-610.php",
-      "stream": "",
-      "status": "NO_STREAM_URL"
-    },
-    {
-      "id": "bsports1",
-      "name": "B Sports 1",
-      "embed": "https://daddylivetv.top/watch.php?id=91",
-      "stream": "",
-      "status": "NO_STREAM_URL"
-    },
-    {
-      "id": "bsports2",
-      "name": "B Sports 2",
-      "embed": "https://daddylivetv.top/watch.php?id=92",
-      "stream": "",
-      "status": "NO_STREAM_URL"
-    }
-  ]
-}
+[
+  {
+    "id": "starz1",
+    "name": "Starz Play Sports 1",
+    "pageUrl": "https://daddylivetv.top/embed/stream-609.php"
+  },
+  {
+    "id": "starz2",
+    "name": "Starz Play Sports 2",
+    "pageUrl": "https://daddylivetv.top/embed/stream-610.php"
+  },
+  {
+    "id": "bsports1",
+    "name": "B Sports 1",
+    "pageUrl": "https://daddylivetv.top/watch.php?id=91"
+  },
+  {
+    "id": "bsports2",
+    "name": "B Sports 2",
+    "pageUrl": "https://daddylivetv.top/watch.php?id=92"
+  }
+]
