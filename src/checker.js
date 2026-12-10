@@ -1,19 +1,10 @@
 
-const fs = require("fs");
-const path = require("path");
-
-const configPath = path.join(
-  __dirname,
-  "../channels/channels.json"
-);
-
 function getExpiry(url) {
   if (!url) return null;
 
   try {
     const parsed = new URL(url);
     const expiry = parsed.searchParams.get("e");
-
     return expiry ? Number(expiry) : null;
   } catch {
     return null;
@@ -39,28 +30,12 @@ async function checkStream(url) {
     const status = response.status;
     await response.body?.cancel();
 
-    if (status === 200 || status === 206) {
-      return "AVAILABLE";
-    }
-
-    return `HTTP_${status}`;
+    return status === 200 || status === 206
+      ? "AVAILABLE"
+      : `HTTP_${status}`;
   } catch {
     return "CONNECTION_ERROR";
   }
 }
-
-async function main() {
-  const data = JSON.parse(
-    fs.readFileSync(configPath, "utf8")
-  );
-
-  for (const channel of data.channels) {
-    const status = await checkStream(channel.stream);
-
-    console.log(`${channel.name}: ${status}`);
-  }
-}
-
-main().catch(console.error);
 
 module.exports = { getExpiry, checkStream };
